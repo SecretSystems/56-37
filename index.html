@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Taylor Made Land Services, LLC</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --surface:#ffffff;
+      --surface-2:#f9fbfe;
+      --text:#16202a;
+      --muted:#5f6b7a;
+      --line:rgba(22,32,42,.10);
+      --brand:#1f6feb;
+      --brand-2:#0f4fb8;
+      --accent:#14b8a6;
+      --shadow:0 18px 50px rgba(16,24,40,.10);
+      --shadow-soft:0 10px 30px rgba(16,24,40,.08);
+      --radius:20px;
+      --radius-lg:28px;
+      --max:1180px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(31,111,235,.08), transparent 32%),
+        radial-gradient(circle at top right, rgba(20,184,166,.07), transparent 28%),
+        var(--bg);
+      line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+    header{
+      position:sticky;top:0;width:100%;z-index:1000;
+      backdrop-filter:blur(16px);
+      background:rgba(255,255,255,.72);
+      border-bottom:1px solid rgba(255,255,255,.55);
+      box-shadow:0 8px 30px rgba(16,24,40,.06);
+    }
+    .nav-container{
+      max-width:var(--max);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:1rem 1.25rem;
+    }
+    .logo{
+      font-size:1.05rem;
+      font-weight:800;
+      letter-spacing:.02em;
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      white-space:nowrap;
+    }
+    .logo::before{
+      content:"";
+      width:11px;height:11px;border-radius:999px;
+      background:linear-gradient(135deg,var(--brand),var(--accent));
+      box-shadow:0 0 0 6px rgba(31,111,235,.12);
+      flex:0 0 auto;
+    }
+    nav ul{list-style:none;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+    nav li a{
+      padding:.7rem .95rem;
+      border-radius:999px;
+      color:var(--muted);
+      font-weight:600;
+      font-size:.95rem;
+      transition:all .25s ease;
+    }
+    nav li a:hover{
+      color:var(--text);
+      background:rgba(31,111,235,.08);
+      transform:translateY(-1px);
+    }
+    .hero{
+      position:relative;
+      min-height:clamp(620px, 88vh, 920px);
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      color:#fff;
+      background:
+        linear-gradient(135deg, rgba(10,18,28,.76), rgba(10,18,28,.52)),
+        url('https://www.facebook.com/photo/?fbid=447830110702329&set=a.447830077368999') center/cover no-repeat;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.14), transparent 24%),
+        radial-gradient(circle at 80% 15%, rgba(20,184,166,.18), transparent 18%);
+      pointer-events:none;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -10% -30% -10%;
+      height:40%;
+      background:linear-gradient(to top, rgba(244,247,251,1), rgba(244,247,251,0));
+      pointer-events:none;
+    }
+    .hero-content{
+      position:relative;
+      width:100%;
+      max-width:var(--max);
+      margin:0 auto;
+      padding:7rem 1.25rem 5rem;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:2.5rem;
+      align-items:center;
+    }
+    .hero-copy{
+      max-width:720px;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:.6rem;
+      padding:.5rem .9rem;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      color:rgba(255,255,255,.92);
+      font-weight:700;
+      font-size:.88rem;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      margin-bottom:1.25rem;
+      backdrop-filter:blur(10px);
+    }
+    .eyebrow::before{
+      content:"";
+      width:8px;height:8px;border-radius:999px;background:var(--accent);
+      box-shadow:0 0 0 5px rgba(20,184,166,.14);
+    }
+    .hero h1{
+      font-size:clamp(2.5rem, 5vw, 5rem);
+      line-height:1.03;
+      letter-spacing:-.04em;
+      margin-bottom:1rem;
+      text-wrap:balance;
+    }
+    .hero p{
+      font-size:clamp(1.02rem, 1.35vw, 1.18rem);
+      max-width:60ch;
+      color:rgba(255,255,255,.88);
+      margin-bottom:1.75rem;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.9rem;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:.95rem 1.4rem;
+      border-radius:999px;
+      font-weight:700;
+      font-size:.98rem;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+      border:1px solid transparent;
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      box-shadow:0 14px 30px rgba(31,111,235,.28);
+    }
+    .btn-primary:hover{
+      box-shadow:0 18px 34px rgba(31,111,235,.34);
+    }
+    .btn-secondary{
+      color:#fff;
+      background:rgba(255,255,255,.08);
+      border-color:rgba(255,255,255,.18);
+      backdrop-filter:blur(10px);
+    }
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.14);
+    }
+    .hero-panel{
+      display:grid;
+      gap:1rem;
+      padding:1.25rem;
+      border-radius:var(--radius-lg);
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(16px);
+      box-shadow:0 24px 60px rgba(0,0,0,.18);
+    }
+    .hero-stat{
+      display:flex;
+      align-items:flex-start;
+      gap:.9rem;
+      padding:1rem 1.05rem;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .hero-stat strong{
+      display:block;
+      font-size:1.02rem;
+      margin-bottom:.15rem;
+      color:#fff;
+    }
+    .hero-stat span{
+      color:rgba(255,255,255,.78);
+      font-size:.95rem;
+    }
+    section{padding:5.5rem 0}
+    section:nth-of-type(even){background:rgba(255,255,255,.35)}
+    h2{
+      font-size:clamp(1.8rem, 2.6vw, 2.7rem);
+      letter-spacing:-.03em;
+      line-height:1.1;
+      color:var(--text);
+    }
+    .section-heading{
+      text-align:center;
+      margin-bottom:2rem;
+    }
+    .section-heading p{
+      margin:1rem auto 0;
+      max-width:62ch;
+      color:var(--muted);
+    }
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:1.4rem;
+      margin-top:2rem;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.86));
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:1.6rem;
+      box-shadow:var(--shadow-soft);
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      height:100%;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:var(--shadow);
+      border-color:rgba(31,111,235,.16);
+    }
+    .card .icon{
+      width:48px;height:48px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(31,111,235,.12), rgba(20,184,166,.12));
+      color:var(--brand);
+      font-size:1.2rem;
+      margin-bottom:1rem;
+      font-weight:800;
+    }
+    .card h3{
+      margin-bottom:.7rem;
+      font-size:1.22rem;
+      line-height:1.25;
+      color:var(--text);
+    }
+    .card p{color:var(--muted);font-size:1rem}
+    .about{
+      display:grid;
+      grid-template-columns:300px 1fr;
+      align-items:center;
+      gap:2rem;
+    }
+    .about img{
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:28px;
+      object-fit:cover;
+      box-shadow:var(--shadow);
+      border:6px solid rgba(255,255,255,.9);
+      background:#fff;
+    }
+    .about-text{
+      background:rgba(255,255,255,.72);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:2rem;
+      box-shadow:var(--shadow-soft);
+    }
+    .about-text h2{margin-bottom:1rem}
+    .about-text p{margin-bottom:1rem;color:var(--muted);font-size:1.02rem}
+    .why-list{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:1.1rem;
+      margin-top:2rem;
+    }
+    .why-item{
+      background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.88));
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:1.4rem;
+      box-shadow:var(--shadow-soft);
+    }
+    .why-item h4{
+      margin-bottom:.55rem;
+      color:var(--brand);
+      font-size:1.05rem;
+      letter-spacing:-.01em;
+    }
+    .why-item p{color:var(--muted)}
+    .cta-banner{
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(135deg, rgba(31,111,235,.98), rgba(15,79,184,.98));
+      color:#fff;
+      text-align:center;
+      padding:4rem 1.25rem;
+      margin:0 auto;
+    }
+    .cta-banner::before{
+      content:"";
+      position:absolute;
+      inset:-30% -10%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.18), transparent 25%),
+        radial-gradient(circle at 80% 40%, rgba(20,184,166,.18), transparent 22%);
+      pointer-events:none;
+    }
+    .cta-inner{
+      position:relative;
+      max-width:900px;
+      margin:0 auto;
+    }
+    .cta-banner h2{
+      color:#fff;
+      margin-bottom:.75rem;
+    }
+    .cta-banner p{
+      color:rgba(255,255,255,.9);
+      margin-bottom:1.5rem;
+      font-size:1.05rem;
+    }
+    .cta-banner .btn{
+      background:#fff;
+      color:var(--brand-2);
+      box-shadow:0 16px 30px rgba(0,0,0,.16);
+    }
+    .cta-banner .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 20px 36px rgba(0,0,0,.20);
+    }
+    .contact-form{
+      max-width:680px;
+      margin:2rem auto 0;
+      display:grid;
+      gap:1rem;
+      background:rgba(255,255,255,.78);
+      border:1px solid var(--line);
+      padding:1.5rem;
+      border-radius:28px;
+      box-shadow:var(--shadow-soft);
+    }
+    .contact-form input, .contact-form textarea{
+      width:100%;
+      padding:1rem 1.05rem;
+      border:1px solid rgba(22,32,42,.12);
+      border-radius:16px;
+      font-size:1rem;
+      color:var(--text);
+      background:#fff;
+      outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .contact-form input:focus, .contact-form textarea:focus{
+      border-color:rgba(31,111,235,.42);
+      box-shadow:0 0 0 4px rgba(31,111,235,.10);
+    }
+    .contact-form textarea{resize:vertical;min-height:140px}
+    .contact-form button{justify-self:start}
+    .contact-note{
+      text-align:center;
+      margin-top:1.5rem;
+      color:var(--muted);
+    }
+    .contact-note a{color:var(--brand);font-weight:700}
+    footer{
+      background:#0c1520;
+      color:rgba(255,255,255,.72);
+      padding:2rem 1rem;
+    }
+    .footer-container{
+      max-width:var(--max);
+      margin:0 auto;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+    }
+    .social a{
+      margin-right:1rem;
+      color:#fff;
+      font-weight:700;
+      transition:opacity .25s ease, transform .25s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:.4rem;
+    }
+    .social a:hover{opacity:.8;transform:translateY(-1px)}
+    @media (max-width: 920px){
+      .hero-content{grid-template-columns:1fr;gap:1.5rem;padding-top:6rem;padding-bottom:4rem}
+      .hero-panel{max-width:560px}
+      .about{grid-template-columns:1fr}
+      .why-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width: 768px){
+      .nav-container{padding:.9rem 1rem}
+      nav ul{gap:.25rem}
+      nav li a{padding:.55rem .75rem;font-size:.92rem}
+      .hero{min-height:unset}
+      .hero h1{font-size:clamp(2.2rem, 11vw, 3.4rem)}
+      .hero p{font-size:1rem}
+      section{padding:4.5rem 0}
+      .why-list{grid-template-columns:1fr}
+      .about-text{padding:1.4rem}
+      .contact-form{padding:1.1rem}
+      .footer-container{justify-content:center;text-align:center}
+    }
+    @media (max-width: 560px){
+      .logo{font-size:.98rem;white-space:normal}
+      nav{display:none}
+      .hero-actions{flex-direction:column;align-items:stretch}
+      .hero-actions .btn{width:100%}
+      .btn{width:100%}
+      .card,.why-item{border-radius:20px}
+      .about img{border-radius:22px}
+      .cta-banner{padding:3.2rem 1rem}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">Taylor Made Land Services, LLC</div>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-copy">
+      <div class="eyebrow">Premium Land Solutions in South Louisiana</div>
+      <h1>Built for demanding projects. Delivered with precision.</h1>
+      <p>Fully insured dirt work, land clearing, demolition, fencing, vinyl skirting, tree removal & shredding—statewide service.</p>
+      <div class="hero-actions">
+        <a href="https://www.facebook.com/taylormadelandservicesllc" class="btn btn-primary" target="_blank">Visit Our Facebook</a>
+        <a href="#contact" class="btn btn-secondary">Request a Quote</a>
+      </div>
+    </div>
+    <div class="hero-panel" aria-hidden="true">
+      <div class="hero-stat">
+        <strong>Statewide Service</strong>
+        <span>Reliable support across all of Louisiana.</span>
+      </div>
+      <div class="hero-stat">
+        <strong>Fully Insured</strong>
+        <span>Confidence and peace of mind on every job.</span>
+      </div>
+      <div class="hero-stat">
+        <strong>Skilled Team</strong>
+        <span>Experienced operators with top-tier equipment.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Our Services</h2>
+      <p>Comprehensive land and site solutions designed to prepare, protect, and improve your property with a premium finish.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card">
+        <div class="icon">01</div>
+        <h3>Dirt Work & Land Clearing</h3>
+        <p>Precision grading, site preparation, and debris removal to create a clean slate for your project.</p>
+      </div>
+      <div class="card">
+        <div class="icon">02</div>
+        <h3>Demolition & Tree Removal</h3>
+        <p>Safe, efficient demolition and professional tree removal, ensuring a clear and hazard-free site.</p>
+      </div>
+      <div class="card">
+        <div class="icon">03</div>
+        <h3>Fencing & Vinyl Skirting</h3>
+        <p>Durable fencing solutions and vinyl skirting installations to enhance security and curb appeal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about">
+    <img src="https://www.facebook.com/photo/?fbid=447830114035662&set=a.447830080702332" alt="Company Profile">
+    <div class="about-text">
+      <h2>About Taylor Made Land Services</h2>
+      <p>Based in the heart of Acadiana, Taylor Made Land Services, LLC brings over a decade of expertise to every project. We are fully insured and committed to delivering exceptional quality and safety statewide.</p>
+      <p>Whether you need land cleared, structures demolished, or custom fencing and skirting, our skilled team uses top-tier equipment and best practices to exceed expectations.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Why Choose Us</h2>
+      <p>Trusted for professionalism, consistency, and the kind of workmanship that stands out long after the job is complete.</p>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <h4>Fully Insured</h4>
+        <p>Comprehensive coverage for peace of mind on every job.</p>
+      </div>
+      <div class="why-item">
+        <h4>Experienced Team</h4>
+        <p>Skilled operators with years of proven expertise.</p>
+      </div>
+      <div class="why-item">
+        <h4>Statewide Service</h4>
+        <p>Reliable and punctual service across all of Louisiana.</p>
+      </div>
+      <div class="why-item">
+        <h4>Premium Equipment</h4>
+        <p>Modern machinery maintained to the highest standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner">
+    <h2>Ready to Transform Your Property?</h2>
+    <p>Get a free, no-obligation quote from our experts today.</p>
+    <a href="#contact" class="btn">Request a Quote</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Get in Touch</h2>
+      <p>Tell us about your project and we’ll follow up to discuss the best path forward.</p>
+    </div>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+    <p class="contact-note">Or connect with us on <a href="https://www.facebook.com/taylormadelandservicesllc" target="_blank">Facebook</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <p>© 2024 Taylor Made Land Services, LLC. All rights reserved.</p>
+    <div class="social">
+      <a href="https://www.facebook.com/taylormadelandservicesllc" target="_blank">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
